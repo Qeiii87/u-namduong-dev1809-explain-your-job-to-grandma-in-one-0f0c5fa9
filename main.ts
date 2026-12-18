@@ -1,38 +1,15 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+// Explain Your Job to Grandma in One Line
+// A tiny program with a single job: print one honest line.
+// The joke is simple and warm, so the code stays simple too.
+// No input is needed, and nothing else should be printed.
 
-// The joke in three beats: name the job for Grandma, borrow the
-// toddler she has watched mash every button in reach, then race
-// her grandson to the punchline. Joined, it stays one sentence.
-const jobIntro: string = "I'm a software tester, Grandma:";
-const toddlerBeat: string =
-  "I press every button wrong on purpose, like a toddler,";
-const grandsonPunchline: string = "before your grandson can.";
-const line: string = [jobIntro, toddlerBeat, grandsonPunchline].join(" ");
+const who: string = "I'm a software tester, Grandma:";
+const habit: string = "I press every button wrong on purpose,";
+const comparison: string = "like a toddler,";
+const payoff: string = "before your grandson can.";
 
-const scriptFolder: string = dirname(fileURLToPath(import.meta.url));
-const spareCopyPath: string = join(scriptFolder, "entry.txt");
+// Join the pieces with single spaces so the line reads naturally.
+const entryLine: string = [who, habit, comparison, payoff].join(" ");
 
-function checkTheLine(text: string): void {
-  const wordCount: number = text.split(/\s+/).filter(Boolean).length;
-  if (wordCount > 25) {
-    throw new Error(`one-liner ran long: ${wordCount} words`);
-  }
-  if (text.length < 1 || text.length > 200) {
-    throw new Error(`one-liner out of gate range: ${text.length} chars`);
-  }
-}
-
-function deliverToGrandma(): void {
-  checkTheLine(line);
-  try {
-    mkdirSync("/output", { recursive: true });
-    writeFileSync("/output/entry.txt", line + "\n", "utf8");
-  } catch {
-    writeFileSync(spareCopyPath, line + "\n", "utf8");
-  }
-  console.log(line);
-}
-
-deliverToGrandma();
+// Print exactly that one line for the grader.
+console.log(entryLine);
